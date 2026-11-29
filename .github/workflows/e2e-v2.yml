@@ -41,7 +41,8 @@
 # scripts against binaries built at each ref — on 2026-08-17 except where a
 # later date is named inline, and a claim here is either dated or absent:
 #
-#   glyph-ref: main         -> `grammar` (13 arms, 84 `assert_*` calls), `walk`
+#   glyph-ref: main         -> `grammar` (13 arms; 94 `assert_*` calls,
+#                              counted 2026-11-29), `walk`
 #                              and `drafts` are GREEN, and `distribution` is
 #                              GREEN too since this repository's pins reached
 #                              v4.0.0 — 5 sites, one version, measured
@@ -399,13 +400,13 @@ jobs:
             # only the second answer is true about what glyph refused.
             {
               printf '%s\n' '::notice::glyph: dry run from refs/heads/e2e-probe: nothing is written, so the ref this release would write from was not judged'
-              printf '%s\n' '{"error":{"code":4,"message":"computed version v1.0.0 is not greater than the latest published release v1.0.0 — refusing the draft"}}'
+              printf '%s\n' '{"error":{"code":4,"message":"computed version v1.0.0 is not greater than the highest published release v1.0.0 — refusing the draft"}}'
             } > "$t/false-green.err"
             grep -qF 'nothing is written, so the ref' "$t/false-green.err" || {
               echo "::error::canary fixture lost its bait — the raw stream no longer carries the clause, so the canary proves nothing"
               return 1
             }
-            assert_says fg-accept "$t/false-green.err" 'is not greater than the latest published release' || return 1
+            assert_says fg-accept "$t/false-green.err" 'is not greater than the highest published release' || return 1
             canary "ref-clause-read-off-the-raw-stream" \
               assert_says fg-reject "$t/false-green.err" 'nothing is written, so the ref' || return 1
 
@@ -564,10 +565,12 @@ jobs:
           rm -rf "$F"; mkdir -p "$F"; cd "$F"
           git init -q -b main
           git config user.name tester
-          # GitHub's noreply address, not a personal one: since glyph#226 a
-          # credit goes live only for a LOGIN, and this address is the one
-          # place git itself carries one — the shape every fleet commit has.
-          # (m) below holds the other half, from a personal address.
+          # GitHub's noreply address, the shape every fleet commit has. Since
+          # glyph v7.0.0 nothing read out of the commit is a login (glyph's
+          # DESIGN §3, "Nothing read out of the commit itself is a login"), so
+          # this address goes live no more than (m)'s personal one and every
+          # fixture arm holds the name as prose. The live half is the walk
+          # job's, where the API attaches the login.
           git config user.email 1+tester@users.noreply.github.com
           git config commit.gpgsign false
           BOT='dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>'
@@ -693,7 +696,7 @@ jobs:
           assert_rc b-order 0
           assert_eq b-order-next "$(cat "$O.json")" v1.0.0
 
-      - name: "(c) a skipped merge is skipped on all THREE surfaces, and an unsquashed fixup! is refused on lint and bump"
+      - name: "(c) a skipped merge is skipped on all THREE surfaces, and an unsquashed fixup! is refused on all three"
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
@@ -728,15 +731,25 @@ jobs:
           assert_says c-fixup-bump "$O.err" 'marks this message unlandable'
           assert_says c-fixup-bump "$O.err" 'git rebase --autosquash'
           assert_says c-fixup-bump "$O.err" 'refusing to version the range'
-          # notes renders what landed and refuses nothing: the merge and the
-          # fixup! are in no section.
-          O="$RUNNER_TEMP/c2"; run_glyph "$O.md" "$O.err" notes --range v0.4.2..br-skips
+          # notes renders what landed: over the range that ends at the merge,
+          # the merge is in no section.
+          O="$RUNNER_TEMP/c2"; run_glyph "$O.md" "$O.err" notes --range v0.4.2..br-skips~1
           assert_rc c-notes 0
-          assert_absent c-notes-fixup "$O.md" 'fixup!'
+          assert_absent c-notes-merge "$O.md" "Merge branch 'topic' into main"
           # The positive control. Without it, an empty document satisfies the
           # absence above and the arm cannot fail for the reason it names.
           # shellcheck disable=SC2016
-          assert_line c-notes-control "$O.md" '- :bug:(demo)~ fix the demo crash @tester'
+          assert_line c-notes-control "$O.md" '- :bug:(demo)~ fix the demo crash tester'
+          # Over the range that holds the fixup!, notes refuses beside bump —
+          # one refusal for both since glyph v7.0.0 (glyph's DESIGN §4.1,
+          # "`notes` over a range refuses a message no pattern claims, bare
+          # line included"). v6.1.0 exits 0 here and leaves the fixup! out.
+          O="$RUNNER_TEMP/c5"; run_glyph "$O.md" "$O.err" notes --range v0.4.2..br-skips
+          assert_rc c-fixup-notes 3
+          assert_empty_stdout c-fixup-notes "$O.md"
+          assert_envelope c-fixup-notes "$O.err" 3
+          assert_says c-fixup-notes "$O.err" 'marks this message unlandable'
+          assert_says c-fixup-notes "$O.err" 'refusing to version the range'
 
       - name: "(d) exclude_authors holds the version fold — as a counterfactual, at 1.x"
         if: ${{ !cancelled() }}
@@ -768,11 +781,11 @@ jobs:
           # Dependencies (the author axis). A commit may appear in several
           # sections, and that is the ratified behaviour, not a bug.
           #
-          # Since glyph#226 the author credit goes live on ONE condition — a
-          # login was established (here: the noreply address) and it is a
-          # GitHub-handle-shaped token (@tester, @akira-toriyama, asserted in
-          # (c)/(j)/(k) and the walk job). "dependabot[bot]" fails the shape
-          # gate on its own login, so it renders as plain prose with the
+          # The author credit goes live on ONE condition — the API attached
+          # a login to the commit and it is a GitHub-handle-shaped token
+          # (@akira-toriyama, asserted in the walk job). Under --range nothing
+          # is a login since glyph v7.0.0, so every author here is the name as
+          # plain prose: `tester` in (c)/(j)/(k), and the bot with the
           # at-sign dropped and the brackets escaped: `dependabot\[bot]`, not
           # the fenced `@dependabot`\[bot] of v3.3.0 and not a live
           # @dependabot[bot]. A grep written as 'dependabot\[bot\]' FAILS
@@ -796,7 +809,7 @@ jobs:
           assert_matches f-clause "$O.err" 'nothing linted: all 1 commit\(s\) in .* are excluded from the convention \(exclude_authors\)'
           assert_absent f-not-empty "$O.err" 'holds no commits'
 
-      - name: "(g) a commit no pattern matches is a refusal, on bump and lint, but not on notes"
+      - name: "(g) a commit no pattern matches is a refusal, on bump, lint and notes"
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
@@ -821,8 +834,16 @@ jobs:
           # this repository's committed config went back to being the gemoji
           # preset (the hand-added v1-acceptance block is gone) both carry 4,
           # so the number would tell a reader nothing either way.
+          # notes refuses the range beside bump since glyph v7.0.0 (glyph's
+          # DESIGN §4.1, "`notes` over a range refuses a message no pattern
+          # claims, bare line included"). v6.1.0 exits 0 here.
           O="$RUNNER_TEMP/g1"; run_glyph "$O.md" "$O.err" notes --range v0.4.2..br-unmatched
-          assert_rc g-notes 0
+          assert_rc g-notes 3
+          assert_empty_stdout g-notes "$O.md"
+          assert_envelope g-notes "$O.err" 3
+          assert_says g-notes "$O.err" 'refusing to version the range'
+          assert_jq  g-notes "$O.err" '.error.details|length==2'
+          assert_lacks g-notes "$O.err" 'glyph.toml:'
           O="$RUNNER_TEMP/g2"; run_glyph "$O.out" "$O.err" lint --range v0.4.2..br-unmatched
           assert_rc g-lint 3
           assert_empty_stdout g-lint "$O.out"
@@ -877,7 +898,7 @@ jobs:
           # ratified 2026-09-07): the gitmoji, scope and sigil ride into the
           # body, and GitHub draws the gemoji there.
           # shellcheck disable=SC2016
-          assert_line j-template "$O.features" '- :sparkles:(demo)^ add the demo feature @tester'
+          assert_line j-template "$O.features" '- :sparkles:(demo)^ add the demo feature tester'
           # The fallback, pinned to exactly one line: a commit no pattern
           # matched keeps its raw first line, and the bot is credited as
           # prose — its login fails the handle gate (see (e)).
@@ -903,13 +924,13 @@ jobs:
           assert_rc k-notes 0
           jq -r '[.sections[]|select(.title=="Fixes")|.lines[]][]' "$O.json" > "$O.fixes"
           # shellcheck disable=SC2016
-          assert_line k-revert "$O.fixes" '- Revert ":sparkles:(demo)^ add the demo feature" @tester'
+          assert_line k-revert "$O.fixes" '- Revert ":sparkles:(demo)^ add the demo feature" tester'
           # The regression this pattern exists for: capturing only the text
           # inside the quotes renders the reverted commit's own subject under
           # Fixes, which reads as that change being MADE. This repository
           # shipped exactly that in its v0.4.1 draft.
           # shellcheck disable=SC2016
-          assert_absent k-not-the-inner-subject "$O.fixes" '- add the demo feature @tester'
+          assert_absent k-not-the-inner-subject "$O.fixes" '- add the demo feature tester'
 
       - name: "(l) the usage exits are 2, and say which usage"
         if: ${{ !cancelled() }}
@@ -941,10 +962,11 @@ jobs:
           . "$ASSERT"; cd "$RUNNER_TEMP/fixture"
           O="$RUNNER_TEMP/m"; run_glyph "$O.md" "$O.err" notes --range v0.4.2..br-stranger
           assert_rc m-notes 0
-          # Both halves, or it proves nothing: (c)/(j)/(k) hold `@tester` live
-          # from the fixture's noreply address; this holds the name from a
-          # personal address as plain prose, at-sign dropped — neither live
-          # nor fenced. `Saleh` is github.com/larrasket's display name, so a
+          # A personal address is credited by name as plain prose, at-sign
+          # dropped — neither live nor fenced — and since glyph v7.0.0 so is
+          # the fixture's noreply address in (c)/(j)/(k). The live half,
+          # without which this proves nothing, is the walk job's: the login
+          # the API attaches. `Saleh` is github.com/larrasket's display name, so a
           # live `@Saleh` pages a stranger and a fenced one still shows the
           # stranger's handle (glyph#226).
           assert_line m-prose "$O.md" '- :bug:(demo)~ fix the parser for a stranger Saleh'
@@ -1199,7 +1221,7 @@ jobs:
           assert_rc a-floor 4
           assert_empty_stdout a-floor "$O.out"
           assert_envelope a-floor "$O.err" 4
-          assert_says a-floor "$O.err" 'is not greater than the latest published release'
+          assert_says a-floor "$O.err" 'is not greater than the highest published release'
 
       - name: "(b) the write-side ref boundary refuses a REAL run off the default branch"
         if: ${{ !cancelled() }}
