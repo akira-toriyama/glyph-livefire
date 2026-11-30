@@ -38,9 +38,9 @@ jobs:
     steps:
       # No checkout: this step needs nothing from the repo, and not taking a
       # checkout token is cheaper than remembering to drop it.
-      - uses: akira-toriyama/glyph/.github/actions/install@v6.1.0
+      - uses: akira-toriyama/glyph/.github/actions/install@v7.0.0
         with:
-          version: v6.1.0
+          version: v7.0.0
           token: ${{ github.token }}
 
       - name: Report which glyph this repo's second pin site installs
