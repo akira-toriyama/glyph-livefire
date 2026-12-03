@@ -510,7 +510,11 @@ jobs:
   # renders ` () ` and arms (c), (e), (j) and (k) go red. That is the fix
   # landing, not a fixture bug. Arm (c) also assumes the preset claims git's
   # `fixup!` as unlandable (glyph t-mfny; the presets skipped it before), so a
-  # ref older than that reds (c) at c-fixup-lint, 0 where 3 is wanted.
+  # ref older than that reds (c) at c-fixup-lint, 0 where 3 is wanted. Arm (k)
+  # reverts a `~` commit on purpose: from glyph t-k9n2 the preset counts a
+  # revert at the sigil inside its quotes and refuses the raw revert of a `^`
+  # commit until its author words the level, which would red (i), (j) and (k)
+  # at their notes exit code.
   grammar:
     needs: build
     runs-on: ubuntu-latest
@@ -647,7 +651,7 @@ jobs:
           c ':bug:(demo)~ fix the demo crash'
           c ':sparkles:(demo)^ add the demo feature'
           c ':boom:(demo)! break the demo API'
-          c 'Revert ":sparkles:(demo)^ add the demo feature"'
+          c 'Revert ":bug:(demo)~ fix the demo crash"'
           c 'build(deps): bump golang.org/x/net from 0.1 to 0.2' "$BOT"
 
           # (m) one commit from a PERSONAL address: the author is credited by
@@ -924,13 +928,13 @@ jobs:
           assert_rc k-notes 0
           jq -r '[.sections[]|select(.title=="Fixes")|.lines[]][]' "$O.json" > "$O.fixes"
           # shellcheck disable=SC2016
-          assert_line k-revert "$O.fixes" '- Revert ":sparkles:(demo)^ add the demo feature" tester'
+          assert_line k-revert "$O.fixes" '- Revert ":bug:(demo)~ fix the demo crash" tester'
           # The regression this pattern exists for: capturing only the text
           # inside the quotes renders the reverted commit's own subject under
           # Fixes, which reads as that change being MADE. This repository
-          # shipped exactly that in its v0.4.1 draft.
-          # shellcheck disable=SC2016
-          assert_absent k-not-the-inner-subject "$O.fixes" '- add the demo feature tester'
+          # shipped exactly that in its v0.4.1 draft. Here it would render a
+          # second copy of the fix's own line.
+          assert_eq k-not-the-inner-subject "$(grep -cxF -- '- :bug:(demo)~ fix the demo crash tester' "$O.fixes" || true)" 1
 
       - name: "(l) the usage exits are 2, and say which usage"
         if: ${{ !cancelled() }}
