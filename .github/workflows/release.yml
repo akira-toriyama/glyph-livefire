@@ -52,6 +52,7 @@ jobs:
         Nothing to install — glyph-test is a demo; the release IS the artifact.
     permissions:
       contents: write
+      pull-requests: read  # the walk reads GET /commits/{sha}/pulls and GET /pulls/{n}/commits
 
   # The read-back assert does not come free with the reusable: it lives in the
   # caller, and it stays here. Moving it into the reusable would make all seven
