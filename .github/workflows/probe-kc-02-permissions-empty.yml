@@ -1,0 +1,10 @@
+name: probe-kc-02-permissions-empty
+on:
+  push:
+    branches: [probe-key-case]
+permissions: {}
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

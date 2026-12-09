@@ -1,0 +1,27 @@
+# Probe for glyph t-gq28: how GitHub matches the case of the keys `glyph doctor`
+# reads in a caller (uses, with, an input's name, permissions, a scope, a level).
+# Every probe-kc-NN-*.yml on this branch calls this file; none is ever merged.
+name: probe-kc-reusable
+on:
+  workflow_call:
+    inputs:
+      install-notes:
+        required: true
+        type: string
+      binary:
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: read
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: inputs as the reusable received them
+        env:
+          NOTES: ${{ inputs.install-notes }}
+          BINARY: ${{ inputs.binary }}
+        run: |
+          echo "install-notes=[$NOTES]"
+          echo "binary=[$BINARY]"

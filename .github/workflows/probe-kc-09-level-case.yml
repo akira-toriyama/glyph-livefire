@@ -1,0 +1,11 @@
+name: probe-kc-09-level-case
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  contents: Read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

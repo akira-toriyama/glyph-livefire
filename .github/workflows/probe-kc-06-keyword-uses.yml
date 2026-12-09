@@ -1,0 +1,11 @@
+name: probe-kc-06-keyword-uses
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  contents: read
+jobs:
+  call:
+    Uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

@@ -1,0 +1,13 @@
+name: probe-kc-04-input-name-twice
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x
+      binary: ''
+      Binary: probe

@@ -1,0 +1,11 @@
+name: probe-kc-07-keyword-permissions
+on:
+  push:
+    branches: [probe-key-case]
+Permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

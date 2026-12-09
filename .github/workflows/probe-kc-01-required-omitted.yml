@@ -1,0 +1,9 @@
+name: probe-kc-01-required-omitted
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml

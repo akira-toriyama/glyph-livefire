@@ -1,0 +1,10 @@
+name: probe-kc-10-scalar-case
+on:
+  push:
+    branches: [probe-key-case]
+permissions: Read-All
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

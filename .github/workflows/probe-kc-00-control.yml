@@ -1,0 +1,11 @@
+name: probe-kc-00-control
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x

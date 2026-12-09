@@ -1,0 +1,11 @@
+name: probe-kc-08-scope-case
+on:
+  push:
+    branches: [probe-key-case]
+permissions:
+  Contents: read
+jobs:
+  call:
+    uses: ./.github/workflows/probe-kc-reusable.yml
+    with:
+      install-notes: x
