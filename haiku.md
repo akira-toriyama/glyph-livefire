@@ -22,3 +22,4 @@ A tiny collection that grows one PR at a time.
 
 - drill: measuring the git author of an auto-merge merge commit (t-q0jv)
 - drill: discarding a second glyph-managed draft and updating the rolling one (t-37sv)
+- drill: the v8.0.1 pin canary, fired both ways (t-nw3j)
