@@ -19,8 +19,9 @@
 #     line it printed identified nothing. `sh build.sh` stamps it, and tier
 #     `build` refuses to continue unless the binary names the ref that was
 #     asked for. A drill that fired the wrong binary has already happened here.
-#   * every `gh api` call hardcoded `akira-toriyama/glyph-test`, so a fork or a
-#     rename would have judged this repository from somewhere else.
+#   * every `gh api` call hardcoded `akira-toriyama/glyph-test`, this
+#     repository's name until 2026-12-10, so a fork or a rename would have
+#     judged this repository from somewhere else.
 #
 # The rule the whole file is built on, stated once. An exit code is never an
 # assertion on its own. `3` is a convention violation AND a glyph.toml that
@@ -1377,9 +1378,10 @@ jobs:
   # burned forever if deleted.
   #
   # Residual risk, stated rather than hidden: phase 0 sweeps the rolling draft
-  # and phase 5 rebuilds it. If this job is CANCELLED between them, glyph-test
-  # has no draft until release.yml's next push recreates it. That is why P5
-  # runs under `!cancelled()` and why this job holds the release group.
+  # and phase 5 rebuilds it. If this job is CANCELLED between them, this
+  # repository has no draft until release.yml's next push recreates it. That
+  # is why P5 runs under `!cancelled()` and why this job holds the release
+  # group.
   drafts:
     needs: [build, walk, refusals]
     runs-on: ubuntu-latest
@@ -1622,7 +1624,7 @@ jobs:
   # callers. 2026-08-26 (run 32916999943): the v3.0.0 pin rewrite moved
   # pin-probe's `uses:` but left `version: v3.0.0-rc.3` — the hub's scanner
   # prefix-matched the value's release shape and reported no drift, so this
-  # job was the only red anywhere (fixed in .github#206 / glyph-test#75).
+  # job was the only red anywhere (fixed in .github#206 / glyph-livefire#75).
   #
   # A `uses:`-only grep would miss it, because half the drift lives in a
   # `version:` input — which is also why the scan strips comments before it

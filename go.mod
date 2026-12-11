@@ -1,4 +1,4 @@
-module github.com/akira-toriyama/glyph-test
+module github.com/akira-toriyama/glyph-livefire
 
 go 1.26.0
 

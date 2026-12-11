@@ -1,6 +1,6 @@
 name: Release
 
-# glyph-test demo release — the verdict + rolling-DRAFT half of glyph's
+# glyph-livefire's release — the verdict + rolling-DRAFT half of glyph's
 # reusable release.yml, without the Swift app build (this repo ships
 # no binary). A push to main makes `glyph release` walk main's squash
 # commits since the last v* tag, resolve each to its merged PR over the API,
@@ -8,7 +8,8 @@ name: Release
 # upsert ONE glyph-managed rolling DRAFT release. No git tag is created
 # until a human publishes the draft. Installing through glyph's own
 # `actions/install` composite (pinned tag, checksum + provenance fail-closed)
-# means the demo exercises the real supply-chain path rather than a copy of it.
+# means this repository exercises the real supply-chain path rather than a
+# copy of it.
 on:
   push:
     branches: [main]
@@ -29,7 +30,7 @@ permissions:
 jobs:
   # A CALLER, not a hand copy. This file used to inline glyph's own release
   # reusable — the walk, the rolling-draft upsert, the soft-no-release fold —
-  # which made the demo a copy of the thing it exists to demonstrate, free to
+  # which made this file a copy of the thing it exists to exercise, free to
   # drift from it silently. glyph's reusable grew a verdict-only mode for
   # exactly this (glyph #93: neither `app` nor `binary` is a third mode, not an
   # error), and the shape was proven on branch drill/t-kcm4-verdict-only before
@@ -49,7 +50,7 @@ jobs:
       install-notes: |
         ## Install
 
-        Nothing to install — glyph-test is a demo; the release IS the artifact.
+        Nothing to install — glyph-livefire is glyph's live-fire harness; the release IS the artifact.
     permissions:
       contents: write
       pull-requests: read  # the walk reads GET /commits/{sha}/pulls and GET /pulls/{n}/commits
