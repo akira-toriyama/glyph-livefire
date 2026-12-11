@@ -5,8 +5,8 @@
 # site in it. Whether that batching works — create the branch once, write the
 # second file onto the branch rather than off the default branch, open a single
 # pull request — is a code path that only runs when a repo has two or more pin
-# sites, and `glyph-test` had exactly one. So the live-fire range could not fire
-# at the shape it most needed to.
+# sites, and this repository had exactly one. So the live-fire range could not
+# fire at the shape it most needed to.
 #
 # `sill` has that shape for real: `build.yml` AND `release.yml`, four references
 # across two files. sill is also the repo the v0.11.2 rollout's census LOST,

@@ -1,7 +1,7 @@
-# Repo-specific, NOT fleet-managed: glyph-test is where the go-bite gate is fired
-# with live ammunition. The gate asks one question of every pull request that
-# touches shipping source — do the tests it adds still pass against the source
-# before it? — and fails the ones that prove nothing.
+# Repo-specific, NOT fleet-managed: this repository is where the go-bite gate is
+# fired with live ammunition. The gate asks one question of every pull request
+# that touches shipping source — do the tests it adds still pass against the
+# source before it? — and fails the ones that prove nothing.
 #
 # The gate is released, so this rides the fleet's moving @v2 like every other
 # reusable — proving the same path the rest of the fleet takes rather than a branch.
