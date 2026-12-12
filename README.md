@@ -27,7 +27,7 @@ module path. The redirect lasts only while no repository takes the old name.
 | workflow | fires | proves |
 |---|---|---|
 | `release.yml` | every push to `main` | glyph's reusable `release.yml` in verdict-only mode (no `app`, no `binary`), with glyph installed through glyph's `actions/install` composite: one rolling draft at the next version, and no tag until a draft is published. The `read-back` job asserts the draft. |
-| `build.yml` | every pull request | the fleet's go-bite gate (`bite / bite`, a required check): a pull request that touches shipping source fails when the tests it adds also pass against the source before it. `greet/` is the package the gate is fired at. |
+| `build.yml` | every pull request | the fleet's go-bite gate (`bite / bite`, a required check): a pull request that touches shipping source fails when the tests it adds also pass against the source before it. `greet/` is the package the gate is fired at. The same file calls the hub's go-ci (`ci / test (ubuntu-latest)` and `ci / test (macos-latest)`, required checks). go-ci's vendorHash stamp step is the gate the next section names. |
 | `e2e-v2.yml` | by hand, `glyph-ref` = the glyph ref to build | glyph's engine in tiers: `build`, `grammar`, `walk`, `refusals`, `drafts`, `release-notes` and `distribution`. Each tier's header says what turns it red. |
 | `livefire.yml` | by hand, `glyph-ref` | the incomplete-walk gate against the real GitHub API: green with `glyph-ref` = `main`, red with `glyph-ref` = `v0.12.0`, which predates the gate |
 | `handcopy-probe.yml` | by hand, `glyph_ref`; `dry_run` defaults to true | the release step that a repository copies by hand in place of glyph's reusable, with glyph built from source at `glyph_ref` |
@@ -59,6 +59,12 @@ to re-pin: `go.mod` carries one real dependency (`golang.org/x/term`, which
 `main.go` uses), and `flake.nix` pins a `buildGoModule` `vendorHash`.
 `scripts/repin-vendorhash.sh`, which fleet-repin runs on the pull request's
 branch, is fleet-sync's copy of the hub's canonical script.
+
+Until fleet-repin's commit lands, go-ci's vendorHash stamp step fails
+`ci / test (ubuntu-latest)` on the pull request: the `# go.sum sha256:` line
+in `flake.nix` no longer matches `go.sum`. That required check is what keeps
+the hub's fleet-automerge from merging the pull request with a stale
+`vendorHash`.
 
 ## Contents
 
