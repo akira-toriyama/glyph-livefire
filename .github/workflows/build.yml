@@ -22,3 +22,8 @@ jobs:
     uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
     with:
       go-version-file: go.mod
+
+  ci:
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@bfa0eb66c8aa86f5c047a93bb592265528688907
+    with:
+      go-version-file: go.mod
