@@ -20,7 +20,7 @@ jobs:
     # release binary of the same version (skew-free); bump the pin per release.
     # t-1c29 live check, this branch only: the workflow of furrow#602 at its
     # commit, the v10.3.0 binary, and a throwaway branch of the tracker.
-    uses: akira-toriyama/furrow/.github/workflows/sync-task-status.yml@3cd69d66f83316a6ac4f755200b56a12c9340d58
+    uses: akira-toriyama/furrow/.github/workflows/sync-task-status.yml@698b098b6cc7bf4158853e23753871358c4fe824
     with:
       tracker-ref: claude/t-1c29-livefire
       furrow-version: v10.3.0
