@@ -1,11 +1,11 @@
 // swift-tools-version: 6.0
-// t-003k live fire, commit 2: a manifest the v2 checker can read too.
+// t-003k live fire: a manifest whose string holds /* before the floor.
 import PackageDescription
 
 let package = Package(
     name: "Probe",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "Probe"),
+        .target(name: "Probe", exclude: ["Fixtures/**/*.txt"]),
     ]
 )
