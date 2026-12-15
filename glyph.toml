@@ -3,7 +3,7 @@ schema = 1
 
 # Commits by these authors are excluded from lint and the version fold.
 # (Whether they appear in the notes is decided by note.sections alone.)
-exclude_authors = ['dependabot[bot]', 'renovate[bot]']
+exclude_authors = ['dependabot[bot]', 'renovate[bot]', 'akira-toriyama', 'Claude']
 
 # Independently versioned lines in one repository (a monorepo). Each
 # [[packages]] entry is a subtree with its own tag line (<path>/vX.Y.Z — the
