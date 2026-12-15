@@ -1,0 +1,37 @@
+name: title-probe
+
+# t-gbw1 (epic e-1b3c) live-fire probe, never merged: can a pull_request job
+# holding the token pr-verdict.yml's job holds (contents: read,
+# pull-requests: write) rewrite the pull's title, and does that edit re-fire
+# commit-lint's `edited` trigger?
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  retitle:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Replace the mark in the title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO_SLUG: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -euo pipefail
+          new="${TITLE/)\? /)= }"
+          if [ "$new" = "$TITLE" ]; then
+            echo "no mark in the title; nothing to do"
+            exit 0
+          fi
+          gh api --method PATCH "repos/$GH_REPO_SLUG/pulls/$PR_NUMBER" \
+            -f "title=$new" --jq '.title'
