@@ -16,5 +16,8 @@ permissions:
   contents: read
 
 jobs:
+  # t-003k live fire: the same tree judged twice. This branch is never merged.
   repo-policy:
+    uses: akira-toriyama/.github/.github/workflows/repo-policy.yml@46173db77db945fb6faf6043c3df05507a5f2581
+  repo-policy-v2:
     uses: akira-toriyama/.github/.github/workflows/repo-policy.yml@v2
