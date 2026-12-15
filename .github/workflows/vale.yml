@@ -1,0 +1,18 @@
+# Live fire for the Vale reusable before it reaches the fleet (t-4a9x). The
+# reusable is pinned to the commit under test, not to v2, which does not carry
+# it yet. The shape is the caller that fleet-sync will copy to every repo.
+name: vale
+
+on:
+  pull_request:
+    paths: ['**/*.md', '.vale.ini', '.github/vale/**', '!.furrow/**']
+  push:
+    paths: ['**/*.md', '.vale.ini', '.github/vale/**', '!.furrow/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vale:
+    uses: akira-toriyama/.github/.github/workflows/vale.yml@c25c76a76b92f0e95c0b9f22267f71d375304620
