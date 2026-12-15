@@ -2,18 +2,20 @@
 #
 # Why this file exists. `release.yml` next door installs a RELEASED glyph
 # through the composite action, so it can only ever fire the gates that are in
-# the last tag. The gate this range most needs to prove — a walk that could not
-# read its range refuses to hand down a verdict (glyph #86, exit 4) — has never
-# been in a tag, and the next tag glyph cuts is v1.0.0, which is not due yet.
-# Waiting for it means the fleet's most destructive code path stays verified
-# only inside glyph's own httptest fakes.
+# the tag it pins. The gate this range proves — a walk that could not read its
+# range refuses to hand down a verdict (glyph #86, exit 4) — shipped in glyph
+# v1.0.0; until that tag was cut, this job was the only place the fleet's most
+# destructive code path met the real GitHub API instead of glyph's own httptest
+# fakes. It stays for the same reason after: a candidate ref is fired here
+# BEFORE it is tagged, and the red half below stays reproducible at a frozen
+# coordinate.
 #
 # So this job builds glyph FROM SOURCE at whatever ref you name and points it at
 # the real GitHub API. It deliberately does NOT install through the composite
-# action: that path (checksum + provenance + the pinned `version:` input) is
-# unchanged since v0.12.0, `release.yml` exercises it on every push, and adding
-# a fifth `uses: akira-toriyama/glyph/...` pin site here would corrupt the
-# rewriter's live-fire range (see pin-probe.yml).
+# action: `release.yml` exercises that path (checksum + provenance + the pinned
+# `version:` input) on every push, and adding another
+# `uses: akira-toriyama/glyph/...` pin site here would corrupt the rewriter's
+# live-fire range (see pin-probe.yml).
 #
 # Fired both ways, which is the whole point (fleet-change-policy.md, "Stage 2
 # means both halves"):
@@ -102,9 +104,17 @@ jobs:
           persist-credentials: false
           path: glyph
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: glyph/go.mod
+          # The build below compiles whatever ref the dispatcher named, and a
+          # dispatch runs in the DEFAULT BRANCH's cache scope — so a populated
+          # module cache here is written by one ref and read by every later run
+          # of every workflow in this repository. CodeQL flagged exactly this
+          # shape on e2e-v2 (run 32032336673, "Cache Poisoning via execution
+          # of untrusted code"). A cold module download costs seconds and this
+          # job runs on demand.
+          cache: false
 
       - name: Build glyph from source
         run: sh build.sh

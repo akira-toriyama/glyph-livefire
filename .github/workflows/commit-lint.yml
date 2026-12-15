@@ -1,23 +1,28 @@
-# DELIBERATELY AHEAD OF CANONICAL — do not "fix" this back.
+# Canonical standard file managed by fleet-sync (.github/workflows/fleet-sync.yml).
+# Do NOT edit per-repo copies — edit THIS file; fleet-sync propagates it to every
+# owned, non-fork, non-archived repo. Synced to: .github/workflows/commit-lint.yml
 #
-# Everywhere else this file is a fleet-sync copy of .github/fleet/commit-lint.yml
-# and the rule is "edit the canonical, never the copy". glyph-test is the range
-# the v2 grammar is proven in, so here the pin runs ahead: it names a v3 release
-# CANDIDATE, whose binary is the first that reads this repository's glyph.toml at
-# all. The canonical pin is still v2.0.0, i.e. the v1 engine, which would ignore
-# glyph.toml and answer with the grammar this experiment exists to replace.
-# fleet-sync therefore skips glyph-test for the duration (.github#194, the same
-# clause glyph-test2 has); both come out at rollout, when canonical carries the
-# v3 pin and this file goes back to being an ordinary copy. glyph t-6gt5.
-#
-# What is NOT special: the pin is still a CONCRETE tag. The workflow and the
-# binary it installs ship lockstep from it — the reusable derives the binary
-# version from job.workflow_ref — so a moving ref is wrong here for exactly the
-# reason it is wrong everywhere else.
+# Lint engine: glyph (sigil-driven since v3.0.0 — the repo's own glyph.toml is
+# the grammar and the sigil is the version signal; the gitmoji prefix is for
+# the reader). The pin is a CONCRETE glyph release tag — the workflow and the
+# binary it installs ship lockstep from that one tag, so never a moving ref.
+# Bump the pin here (one fleet-sync PR) per adopted glyph release.
 name: commit-lint
 
 on:
   pull_request:
+    # `edited` is not in the default types, and without it a retitle never
+    # re-fires the squash-title lint — the title is the landed subject of
+    # every pull request holding two or more commits besides merge commits.
+    types: [opened, synchronize, reopened, edited]
+  # The push arm: the same merge-candidate rules over a direct push to the
+  # default branch, annotate-only by design (main's history is immutable, so a
+  # red nobody can fix is noise). The reusable self-guards the edges: it lints
+  # a push that creates the default branch (all-zeroes before) over every
+  # commit the new tip reaches, and it refuses, with an error, a push to
+  # another branch and a force push.
+  push:
+    branches: [main]
 
 # A reusable can only downgrade the caller's token, never raise it. From glyph
 # v2.0.0 the lint reads the pull request's TITLE — the subject a squash merge
@@ -30,4 +35,13 @@ permissions:
 
 jobs:
   lint:
-    uses: akira-toriyama/glyph/.github/workflows/lint.yml@v3.0.0-rc.2
+    uses: ./.github/workflows/t-0zxv-lint-probe.yml
+    # Where the lint job runs is each repository's own choice, made with the
+    # Actions variable CI_RUNNER and no edit to this file: a repository that
+    # owns a self-hosted runner sets it (`self-hosted`), every other repository
+    # leaves it unset and the reusable falls back to ubuntu-latest (an unset
+    # variable arrives as an empty input; measured in glyph-livefire#115, run
+    # 37175462681). Never set it on a PUBLIC repository: a self-hosted runner
+    # there runs whatever a fork's pull request sends it.
+    with:
+      runner: ${{ vars.CI_RUNNER }}
