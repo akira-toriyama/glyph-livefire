@@ -1,8 +1,14 @@
-// D2: a /* inside a line comment used to hide the rest of the file.
+// A /* inside a line comment, then gates above the floor.
 // see the /* marker in the docs
 
-func d2LineComment() {
-    if #available(macOS 13, *) {
-        print("always true at floor 14")
+func aboveFloorAfterComment() {
+    if #unavailable(macOS 15) {
+        print("fallback for 14")
+    }
+    if #available(
+        macOS 15,
+        *
+    ) {
+        print("wrapped, above the floor")
     }
 }
