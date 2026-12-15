@@ -7,3 +7,5 @@ https://github.com/akira-toriyama/projects/blob/main/.furrow/bodies/t-ernq.md
 
 This file is itself a round: it moves `main` without touching `go.mod`, so the
 next run has to rebuild the writer's held pull on the new tip (case P4).
+
+Hand-opened round for F3: no pair in the title
