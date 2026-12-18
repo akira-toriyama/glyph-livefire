@@ -18,8 +18,8 @@
           pname = "glyph-livefire";
           version = "0.0.0";
           src = ./.;
-          # go.sum sha256: 3a2595c372be5f8dd8fba726049e135273232372a024ce1546823280e5d5bf6f
-          vendorHash = "sha256-/mTZkvmdSfFR+tBxuUKdDVqpxVAU7vxtcBS2yz2WBjI=";
+          # go.sum sha256: 336cd5b9814449abf5c1e7cb8a7397b0090f05b11248174538d4926b2f67612f
+          vendorHash = "sha256-xnRByzFgqxK0E1wbX5pcNlTSfCf2sjD2mPOaWjsXY5A=";
         };
       });
 }
