@@ -37,3 +37,5 @@ jobs:
           # runs of one job on one commit, as a gate that a review passes
           # would have.
           [ "$EVENT" = "pull_request_review" ]
+
+# A second commit, to read what the earlier review still points at.
