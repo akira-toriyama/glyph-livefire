@@ -11,4 +11,4 @@ jobs:
     uses: akira-toriyama/.github/.github/workflows/review-gate.yml@ac0412120bc1be130fe4d1c9d40546eb8d24fa94
     with:
       threshold: 3
-      exempt-branches: nope/ livefire-exempt/
+      exempt-branches: nope/
