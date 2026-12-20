@@ -1,0 +1,10 @@
+name: review-gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  review-gate:
+    uses: akira-toriyama/.github/.github/workflows/review-gate.yml@838778480dd6cf4d992cb52c2f50f4943b69a21b
