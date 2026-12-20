@@ -5,6 +5,7 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  actions: write
 jobs:
   review-gate:
-    uses: akira-toriyama/.github/.github/workflows/review-gate.yml@838778480dd6cf4d992cb52c2f50f4943b69a21b
+    uses: akira-toriyama/.github/.github/workflows/review-gate.yml@ac0412120bc1be130fe4d1c9d40546eb8d24fa94
