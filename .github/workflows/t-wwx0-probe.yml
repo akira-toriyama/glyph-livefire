@@ -1,0 +1,39 @@
+name: t-wwx0-probe
+
+# A throwaway probe for the furrow task t-wwx0, never merged: what a
+# pull_request_review event carries (who reviewed, in which state, on which
+# commit), and where the check of the run it starts lands beside the check of
+# the pull_request run on the same commit.
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Print what the event carries
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          SENDER: ${{ github.event.sender.login }}
+          SENDER_TYPE: ${{ github.event.sender.type }}
+          REVIEWER: ${{ github.event.review.user.login }}
+          REVIEW_STATE: ${{ github.event.review.state }}
+          REVIEW_COMMIT: ${{ github.event.review.commit_id }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "probe: event=$EVENT action=$ACTION sender=$SENDER ($SENDER_TYPE)"
+          echo "probe: review by=$REVIEWER state=$REVIEW_STATE commit=$REVIEW_COMMIT"
+          echo "probe: head=$HEAD_SHA GITHUB_SHA=$GITHUB_SHA GITHUB_REF=$GITHUB_REF"
+          # Red on the pull_request event and green on the review event: two
+          # runs of one job on one commit, as a gate that a review passes
+          # would have.
+          [ "$EVENT" = "pull_request_review" ]
