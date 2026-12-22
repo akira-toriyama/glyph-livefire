@@ -13,3 +13,14 @@ review-gate live fire, line 12
 review-gate live fire, line 13
 review-gate live fire, line 14
 review-gate live fire, line 15
+strict line 1 1797942367
+strict line 2 1797942367
+strict line 3 1797942367
+strict line 4 1797942367
+strict line 5 1797942367
+strict line 6 1797942367
+strict line 7 1797942367
+strict line 8 1797942367
+strict line 9 1797942367
+strict line 10 1797942367
+strict line 11 1797942367
