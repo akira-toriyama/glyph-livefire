@@ -1,18 +1,20 @@
 name: probe
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
 permissions: {}
 jobs:
-  required:
-    name: bite / bite
+  probe:
+    name: ${{ matrix.n }}
     runs-on: ubuntu-latest
-    strategy: {fail-fast: false, max-parallel: 1, matrix: {want: [red, green]}}
-    steps:
-      - run: test "${{ matrix.want }}" = green
-  optional:
-    name: probe
-    runs-on: ubuntu-latest
-    strategy: {fail-fast: false, max-parallel: 1, matrix: {want: [red, green]}}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {n: "bite / bite", want: red}
+          - {n: "bite / bite", want: green}
+          - {n: probe, want: red}
+          - {n: probe, want: green}
     steps:
       - run: test "${{ matrix.want }}" = green
