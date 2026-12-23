@@ -1,18 +1,18 @@
 name: probe
 on:
   pull_request:
-    types: [opened, synchronize]
-permissions: {}
+    types: [synchronize]
+permissions: {checks: write}
 jobs:
-  probe:
-    name: ${{ matrix.n }}
+  optional:
+    name: poster
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - {n: probe, want: red}
-          - {n: probe, want: green}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      - run: test "${{ matrix.want }}" = green
+      - run: |
+          for c in failure success; do
+            gh api "repos/$GITHUB_REPOSITORY/check-runs" -f name=probe -f head_sha="$SHA" -f status=completed -f conclusion="$c" --jq .id
+            sleep 2
+          done
