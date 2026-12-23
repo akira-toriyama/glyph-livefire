@@ -1,5 +1,5 @@
 public func greet(_ name: String) -> String {
-    "hi " + name
+    "hi \(name)"
 }
 
 public func shout(_ name: String) -> String {
