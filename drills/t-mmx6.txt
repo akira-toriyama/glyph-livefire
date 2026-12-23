@@ -50,3 +50,11 @@ func f13() int {
 	return 13
 }
 
+func f14() int {
+	return 14
+}
+
+func f15() int {
+	return 15
+}
+
