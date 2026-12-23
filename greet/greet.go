@@ -22,7 +22,8 @@ func Shout(name string) string {
 
 // Title greets with the name capitalised.
 func Title(name string) string {
-	return "hi " + strings.ToUpper(name[:1]) + name[1:]
+	first, rest := name[:1], name[1:]
+	return "hi " + strings.ToUpper(first) + rest
 }
 
 // Farewell is the shipping change this pull request makes.
