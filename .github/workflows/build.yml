@@ -31,3 +31,9 @@ jobs:
     uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
     with:
       go-version-file: go.mod
+
+  # t-mc0b: the same gate from the fix's commit, beside the released one.
+  bite-fixed:
+    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@cf272307cf12dd99f60619eedcc4ca09c4973257
+    with:
+      go-version-file: go.mod
