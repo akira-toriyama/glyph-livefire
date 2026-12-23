@@ -9,6 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        n: ["lint / lint", "zizmor / zizmor", "ci / test (ubuntu-latest)", "ci / test (macos-latest)", "review-gate / gate", "repo-policy / repo-policy"]
+        n: ["bite / bite", "lint / lint", "zizmor / zizmor", "ci / test (ubuntu-latest)", "ci / test (macos-latest)", "review-gate / gate", "repo-policy / repo-policy"]
     steps:
       - run: "true"

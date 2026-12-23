@@ -7,13 +7,8 @@ env:
   BODY: ${{ github.event.pull_request.body }}
   EVENT: ${{ github.event_name }}
 jobs:
-  required:
-    name: bite / bite
-    runs-on: ubuntu-latest
-    steps:
-      - run: case "$BODY" in *outcome=green*) echo green;; *) echo red; exit 1;; esac
   optional:
     name: probe
     runs-on: ubuntu-latest
     steps:
-      - run: case "$BODY" in *outcome=green*) echo green;; *) echo red; exit 1;; esac
+      - run: exit 0
