@@ -1,16 +1,11 @@
 name: probe
 on:
-  push:
-    branches: ["wo/superseded-checks-events"]
   pull_request:
-    types: [edited]
+    types: [synchronize, edited]
 permissions: {}
-env:
-  BODY: ${{ github.event.pull_request.body }}
-  EVENT: ${{ github.event_name }}
 jobs:
   optional:
-    name: probe
+    name: ${{ contains(github.event.pull_request.body, 'outcome=rename') && 'other' || 'probe' }}
     runs-on: ubuntu-latest
     steps:
-      - run: test "$EVENT" = pull_request
+      - run: test "${{ github.event.action }}" = edited
