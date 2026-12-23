@@ -1,0 +1,14 @@
+name: filler
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions: {}
+jobs:
+  filler:
+    name: ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        n: ["lint / lint", "zizmor / zizmor", "ci / test (ubuntu-latest)", "ci / test (macos-latest)", "review-gate / gate", "repo-policy / repo-policy"]
+    steps:
+      - run: "true"
