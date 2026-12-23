@@ -1,19 +1,12 @@
 name: probe
 on:
   pull_request:
-    types: [opened, edited]
+    types: [synchronize, edited]
 permissions: {}
-env:
-  BODY: ${{ github.event.pull_request.body }}
-  EVENT: ${{ github.event_name }}
 jobs:
-  required:
-    name: bite / bite
-    runs-on: ubuntu-latest
-    steps:
-      - run: case "$BODY" in *outcome=green*) echo green;; *) echo red; exit 1;; esac
   optional:
     name: probe
+    if: ${{ !contains(github.event.pull_request.body, 'outcome=skip') }}
     runs-on: ubuntu-latest
     steps:
-      - run: case "$BODY" in *outcome=green*) echo green;; *) echo red; exit 1;; esac
+      - run: exit 1
