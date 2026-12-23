@@ -3,5 +3,5 @@ public func greet(_ name: String) -> String {
 }
 
 public func shout(_ name: String) -> String {
-    greet(name).uppercased()
+    greet(name).uppercased() + "!"
 }
