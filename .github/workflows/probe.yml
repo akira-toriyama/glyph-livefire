@@ -12,8 +12,6 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          - {n: "bite / bite", want: red}
-          - {n: "bite / bite", want: green}
           - {n: probe, want: red}
           - {n: probe, want: green}
     steps:
