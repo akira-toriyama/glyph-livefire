@@ -18,4 +18,4 @@ permissions:
 
 jobs:
   repo-policy:
-    uses: akira-toriyama/.github/.github/workflows/repo-policy.yml@v2
+    uses: akira-toriyama/.github/.github/workflows/repo-policy.yml@470f4f3d9b7777b442f2b29164de282f431da325 # main, the candidate for v2
