@@ -1,0 +1,14 @@
+Target dependency graph (5 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'GreetingTests-product' in project 'Probe'
+➜ Dependency on target 'GreetingTests-product' in project 'Probe' via transitive dependency through 'GreetingTests-test-runner'
+➜ Explicit dependency on target 'FarewellTests-product' in project 'Probe'
+➜ Dependency on target 'FarewellTests-product' in project 'Probe' via transitive dependency through 'FarewellTests-test-runner'
+➜ Explicit dependency on target 'Greeting' in project 'Probe'
+➜ Explicit dependency on target 'Farewell' in project 'Probe'
+Target 'FarewellTests-product' in project 'Probe'
+➜ Explicit dependency on target 'Farewell' in project 'Probe'
+Target 'Farewell' in project 'Probe' (no dependencies)
+Target 'GreetingTests-product' in project 'Probe'
+➜ Explicit dependency on target 'Greeting' in project 'Probe'
+Target 'Greeting' in project 'Probe' (no dependencies)

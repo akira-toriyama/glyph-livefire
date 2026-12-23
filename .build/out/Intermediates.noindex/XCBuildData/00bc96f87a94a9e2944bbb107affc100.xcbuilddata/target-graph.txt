@@ -1,0 +1,8 @@
+Target dependency graph (3 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'GreetingTests-product' in project 'Probe'
+➜ Dependency on target 'GreetingTests-product' in project 'Probe' via transitive dependency through 'GreetingTests-test-runner'
+➜ Explicit dependency on target 'Greeting' in project 'Probe'
+Target 'GreetingTests-product' in project 'Probe'
+➜ Explicit dependency on target 'Greeting' in project 'Probe'
+Target 'Greeting' in project 'Probe' (no dependencies)

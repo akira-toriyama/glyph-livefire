@@ -8,3 +8,9 @@ func TestShoutSaysSomething(t *testing.T) {
 		t.Fatal("Shout(ada) is empty")
 	}
 }
+
+func TestShoutEndsWithAnExclamationMark(t *testing.T) {
+	if got := Shout("ada"); got != "HI ADA!" {
+		t.Fatalf("Shout(ada) = %q, want %q", got, "HI ADA!")
+	}
+}

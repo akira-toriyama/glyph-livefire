@@ -1,0 +1,4 @@
+module Farewell {
+header "Farewell-Swift.h"
+export *
+}

@@ -1,0 +1,39 @@
+{
+  "" : {
+    "diagnostics" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests-primary.dia",
+    "emit-module-dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests-primary-emit-module.dia",
+    "pch" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests-primary.swiftdeps"
+  },
+  "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/private/tmp/claude-501/s/890750061365/scratchpad/lf/Tests/GreetingTests/GreetTests.swift" : {
+    "const-values" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.swiftconstvalues",
+    "dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.d",
+    "diagnostics" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.dia",
+    "index-unit-output-path" : "/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.o",
+    "llvm-bc" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.bc",
+    "object" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.o",
+    "swift-dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests.swiftdeps",
+    "swiftmodule" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetTests~partial.swiftmodule"
+  },
+  "/private/tmp/claude-501/s/890750061365/scratchpad/lf/Tests/GreetingTests/GreetingTests.swift" : {
+    "const-values" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.swiftconstvalues",
+    "dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.d",
+    "diagnostics" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.dia",
+    "index-unit-output-path" : "/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.o",
+    "llvm-bc" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.bc",
+    "object" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.o",
+    "swift-dependencies" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests.swiftdeps",
+    "swiftmodule" : "/private/tmp/claude-501/s/890750061365/scratchpad/lf/.build/out/Intermediates.noindex/Probe.build/Debug/GreetingTests-p.build/Objects-normal/arm64/GreetingTests~partial.swiftmodule"
+  }
+}

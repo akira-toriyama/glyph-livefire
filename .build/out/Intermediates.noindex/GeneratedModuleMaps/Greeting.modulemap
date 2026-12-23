@@ -1,0 +1,4 @@
+module Greeting {
+header "Greeting-Swift.h"
+export *
+}
