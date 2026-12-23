@@ -25,9 +25,10 @@ func Title(name string) string {
 	return "hi " + strings.ToUpper(name[:1]) + name[1:]
 }
 
-// Farewell is the shipping change this pull request makes.
+// Farewell takes leave of someone by name, ignoring surrounding whitespace as
+// Greet does.
 func Farewell(name string) string {
-	return "bye " + name
+	return "bye " + strings.TrimSpace(name)
 }
 
 // Whisper returns the greeting in lower case, so the release drill has a
