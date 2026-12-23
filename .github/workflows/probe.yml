@@ -1,0 +1,18 @@
+name: probe
+on:
+  pull_request:
+    types: [opened]
+permissions: {}
+jobs:
+  required:
+    name: bite / bite
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {want: [red, green]}}
+    steps:
+      - run: test "${{ matrix.want }}" = green
+  optional:
+    name: probe
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, max-parallel: 1, matrix: {want: [red, green]}}
+    steps:
+      - run: test "${{ matrix.want }}" = green
