@@ -1,0 +1,21 @@
+name: probe
+on:
+  push:
+    branches: ["wo/superseded-checks-events"]
+  pull_request:
+    types: [opened]
+permissions: {}
+env:
+  BODY: ${{ github.event.pull_request.body }}
+  EVENT: ${{ github.event_name }}
+jobs:
+  required:
+    name: bite / bite
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$EVENT" = pull_request
+  optional:
+    name: probe
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$EVENT" = pull_request
