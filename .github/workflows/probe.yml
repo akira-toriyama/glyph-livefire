@@ -4,9 +4,8 @@ on:
     types: [synchronize, edited]
 permissions: {}
 jobs:
-  optional:
-    name: probe
-    if: ${{ !contains(github.event.pull_request.body, 'outcome=skip') }}
+  required:
+    name: ${{ contains(github.event.pull_request.body, 'outcome=rename') && 'other' || 'bite / bite' }}
     runs-on: ubuntu-latest
     steps:
-      - run: exit 1
+      - run: "true"
