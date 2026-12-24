@@ -1,0 +1,15 @@
+# A measurement for cifail: which run of one workflow on one commit `cifail wait`
+# judges by. The run is green only while the pull request's body says outcome=green,
+# and every edit of the body starts another run on the same commit. Never merged.
+name: probe
+on:
+  pull_request:
+    types: [opened, edited]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45 && test "$GREEN" = true
+        env:
+          GREEN: ${{ contains(github.event.pull_request.body, 'outcome=green') }}
