@@ -35,3 +35,8 @@ func Farewell(name string) string {
 func Whisper(name string) string {
 	return strings.ToLower(Greet(name))
 }
+
+// Canary is the shipping change of a canary pull request that is never merged.
+func Canary(name string) string {
+	return "canary " + name
+}

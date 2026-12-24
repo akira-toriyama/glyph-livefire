@@ -31,3 +31,10 @@ jobs:
     uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
     with:
       go-version-file: go.mod
+
+  # Canary for akira-toriyama/.github#388: the gate from that pull request's commit,
+  # beside the released one above. Never merged.
+  bite-canary:
+    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@63ec1dc4836efa984ba0830f06ec0107492dd030
+    with:
+      go-version-file: go.mod
