@@ -13,19 +13,19 @@ on:
 permissions: {}
 
 jobs:
-  slow:
+  ended-slow:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
       - run: sleep 600
 
-  gate:
-    needs: slow
+  ended-gate:
+    needs: ended-slow
     if: always()
     runs-on: ubuntu-latest
     steps:
       - env:
-          RESULT: ${{ needs.slow.result }}
+          RESULT: ${{ needs.ended-slow.result }}
         run: |
           echo "slow: $RESULT"
           test "$RESULT" = success

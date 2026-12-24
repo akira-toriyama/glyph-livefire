@@ -1,7 +1,7 @@
 # Probe for cifail (projects task t-0yqp). Not for main: the pull request that
 # carries it is closed without a merge.
 #
-# `slow` runs past its time limit, so GitHub cancels it. `never` waits for a
+# `only-slow` runs past its time limit, so GitHub cancels it. `only-never` waits for a
 # self-hosted runner, and this repo has none, so the run does not finish.
 name: probe-cancelled-only
 
@@ -12,12 +12,12 @@ on:
 permissions: {}
 
 jobs:
-  never:
+  only-never:
     runs-on: self-hosted
     steps:
       - run: "true"
 
-  slow:
+  only-slow:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
