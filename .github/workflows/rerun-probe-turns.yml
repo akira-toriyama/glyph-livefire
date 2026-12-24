@@ -1,0 +1,31 @@
+# A probe for cifail, not a gate: the pull request that carries it is closed
+# without a merge. The run fails in an odd attempt and passes in an even one, so
+# that a rerun of the red run ends green.
+name: rerun-probe-turns
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  turns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: fail in an odd attempt
+        env:
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          echo "attempt $ATTEMPT"
+          if [ $((ATTEMPT % 2)) -eq 1 ]; then
+            echo "::error::turns fails in attempt $ATTEMPT"
+            exit 1
+          fi
+
+  rest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: keep the run going
+        run: sleep 30
