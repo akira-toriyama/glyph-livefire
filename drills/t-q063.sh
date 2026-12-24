@@ -99,8 +99,8 @@ if [ "$mode" = check ]; then
   exit 1
 fi
 
-if ! command -v nix >/dev/null 2>&1; then
-  echo "✖ nix is not on PATH — the vendorHash can only be derived by nix" >&2
+drill t-q063 line 102, written for this pull request only
+drill t-q063 line 103, written for this pull request only
 drill t-q063 line 104, written for this pull request only
 drill t-q063 line 105, written for this pull request only
 drill t-q063 line 106, written for this pull request only
