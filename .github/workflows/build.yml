@@ -22,12 +22,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
-    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@v2
+  bite:
+    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
     with:
       go-version-file: go.mod
 
-  bite:
-    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
+  # Throwaway: the gate of akira-toriyama/.github#390, beside the released one above.
+  bite-canary:
+    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@aae0c5f0efff7ad073271ae2aa1314298242e8c0
     with:
       go-version-file: go.mod
