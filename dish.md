@@ -1,31 +1,24 @@
-# カレーの作り方 (How to Make Curry)
+# Haiku
 
-## Ingredients (4 servings)
+A tiny collection that grows one PR at a time.
 
-- onions × 2, carrot × 1, potatoes × 2
-- thin-sliced pork belly (or beef), 300 g
-- curry roux, half a box
-- water, 850ml
-- oil, 1 tbsp
+## spring
 
-## Steps
+    an old silent pond
+    a frog jumps into the pond—
+    water's sound
 
-### Prep
+## summer
 
-1. Cut everything bite-sized. Slice the onions thin.
+    in the cicada's cry
+    no sign can foretell
+    how soon it must die
 
-### Cook
+## autumn
 
-2. Fry the meat, then the onions until golden.
-3. Add the carrot, fry 2 min. (Potatoes come later — see step 4.)
-4. Add water, boil, skim, simmer 8 min, THEN add the potatoes and simmer 7 more — they dissolve if they ride the whole boil.
+    on a withered branch
+    a crow has settled down—
+    autumn evening
 
-### Finish
-
-5. Kill the heat, dissolve the roux, simmer 10 more min.
-6. Serve over rice.
-
-## Roux from scratch (optional)
-
-Butter 30g + flour 30g, toast on low until nutty, then curry powder 1 tbsp.
-Whisk into the pot instead of the boxed roux.
+- drill: measuring the git author of an auto-merge merge commit (t-q0jv)
+- drill: discarding a second glyph-managed draft and updating the rolling one (t-37sv)
