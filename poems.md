@@ -2,12 +2,6 @@
 
 A tiny collection that grows one PR at a time.
 
-## spring
-
-    an old silent pond
-    a frog jumps into the pond—
-    water's sound
-
 ## summer
 
     in the cicada's cry
