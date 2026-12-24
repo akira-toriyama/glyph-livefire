@@ -2,6 +2,7 @@
 # failed. The run fails at once unless the pull request's body says outcome=green, and
 # then it takes a minute, so that it can be cancelled. Every edit of the body starts
 # another run on the same commit. Never merged.
+# This commit has no failed run.
 name: probe
 on:
   pull_request:
