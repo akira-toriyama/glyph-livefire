@@ -1,4 +1,4 @@
-# glyph-livefire
+# glyph-livefire drill
 
 The live-fire harness for [glyph](https://github.com/akira-toriyama/glyph), the
 sigil-driven commit-lint / semver / release-notes engine. Real pull requests,
