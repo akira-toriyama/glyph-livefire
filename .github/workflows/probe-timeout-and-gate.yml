@@ -1,0 +1,31 @@
+# Probe for cifail (projects task t-0yqp). Not for main: the pull request that
+# carries it is closed without a merge.
+#
+# The same two jobs as probe-cancelled-and-failed, without the job that never
+# starts: this run finishes, and shows the conclusion GitHub gives a run whose
+# one job went over its time limit and whose other job failed.
+name: probe-timeout-and-gate
+
+on:
+  push:
+    branches: [wo/run-unfinished-cancelled-probe]
+
+permissions: {}
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: sleep 600
+
+  gate:
+    needs: slow
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULT: ${{ needs.slow.result }}
+        run: |
+          echo "slow: $RESULT"
+          test "$RESULT" = success
