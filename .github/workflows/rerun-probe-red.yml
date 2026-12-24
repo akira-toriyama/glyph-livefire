@@ -1,0 +1,28 @@
+# A probe for cifail, not a gate: the pull request that carries it is closed
+# without a merge. Every attempt fails: `early` at once, while `late` keeps the
+# run going for more than a minute after it.
+name: rerun-probe-red
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  early:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: fail at once
+        env:
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          echo "::error::early fails in attempt $ATTEMPT"
+          exit 1
+
+  late:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: keep the run going
+        run: sleep 75
