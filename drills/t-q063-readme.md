@@ -75,3 +75,14 @@ the hub's fleet-automerge from merging the pull request with a stale
 | `docs/one-point-oh.md`, `docs/round3.md`, `docs/zerox-round1.md` | pages that version drills added: the `%` promotion to 1.0, the major to 2.0, a breaking change below 1.0 |
 | `greet/` | the Go package `build.yml`'s go-bite gate is fired at |
 | `main.go`, `go.mod`, `flake.nix`, `scripts/repin-vendorhash.sh` | fleet-repin's ammunition |
+extra line 1
+extra line 2
+extra line 3
+extra line 4
+extra line 5
+extra line 6
+extra line 7
+extra line 8
+extra line 9
+extra line 10
+extra line 11
