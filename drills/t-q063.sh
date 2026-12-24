@@ -101,95 +101,95 @@ fi
 
 if ! command -v nix >/dev/null 2>&1; then
   echo "✖ nix is not on PATH — the vendorHash can only be derived by nix" >&2
-  exit 1
-fi
-
-# From here flake.nix may differ from $orig, and every exit puts it back —
-# an interrupt included — except the one after the stamp is written.
-orig="$(mktemp "${TMPDIR:-/tmp}/repin-vendorhash.XXXXXX")"
-cp flake.nix "$orig"
-kept=false
-restore() { cp "$orig" flake.nix; }
-finish() { [ "$kept" = true ] || restore; rm -f "$orig"; }
-trap finish EXIT
-# A signal restores, then kills the script with that same signal: an `exit`
-# here would tell a caller's loop that the run ended on its own.
-trap 'finish; trap - EXIT HUP; kill -HUP $$' HUP
-trap 'finish; trap - EXIT INT; kill -INT $$' INT
-trap 'finish; trap - EXIT TERM; kill -TERM $$' TERM
-
-# deciding <nix output>: print, last, the one line that says why the build
-# failed. fleet-repin keeps only the last lines of this script's output, and
-# nix ends a failed build's report with `Output paths:` and a store path: on
-# prq#68 (2026-12-11) fleet-repin's log kept those two and lost `go: go.mod
-# requires go >= 1.27`. The first `panic:` the builder printed; else its last log line
-# (`> …`) that is not one of go test's FAIL / ok / exit-status summaries;
-# else, when no builder printed (an evaluation error, a hash mismatch), nix's
-# first `error:` line with a message — its last one names a dependent
-# derivation. Known limit: nix shows only the builder's last lines, so a
-# panic deep in the stack, or a test timeout, has its `panic:` scrolled out
-# and ends on a stack frame; go-ci, in a repo that calls it, runs the tests
-# in full on the same pull.
-deciding() {
-  log="$(printf '%s\n' "$1" | sed -n 's/^[[:space:]]*>[[:space:]]*\([^[:space:]].*\)$/\1/p')"
-  why="$(printf '%s\n' "$log" | grep '^panic: ' | head -n 1)"
-  [ -n "$why" ] || why="$(printf '%s\n' "$log" | grep -Ev '^(FAIL|ok|[?])([[:space:]]|$)|^exit status [0-9]+$' | tail -n 1)"
-  if [ -n "$why" ]; then
-    printf '  builder: %s\n' "$why" >&2
-    return 0
-  fi
-  why="$(printf '%s\n' "$1" | sed -n 's/^[[:space:]]*error:[[:space:]]*\([^[:space:]].*\)$/\1/p' | head -n 1)"
-  [ -z "$why" ] || printf '  nix error: %s\n' "$why" >&2
-}
-
-sed 's/^\([[:space:]]*\)vendorHash = [^;]*;/\1vendorHash = pkgs.lib.fakeHash;/' "$orig" > flake.nix
-
-# The probe build is EXPECTED to fail: a fixed-output derivation built against
-# fakeHash reports the real hash as `got:`. Any other failure (eval error, no
-# network, a go.mod the vendoring cannot satisfy) carries no `got:` and is the
-# caller's to read.
-out="$(nix build .# --no-link 2>&1 || true)"
-got="$(printf '%s\n' "$out" | sed -n 's/.*got:[[:space:]]*\(sha256-[A-Za-z0-9+\/=]*\).*/\1/p' | head -1)"
-# A failure restores flake.nix before it writes a byte: under dash a write to a
-# closed pipe kills the script with no EXIT trap. The blank line keeps nix's
-# last line out of the three that fleet-repin logs, leaving the deciding line
-# the room.
-if [ -z "$got" ]; then
-  restore
-  printf '%s\n\n' "$out" >&2
-  echo "✖ nix build printed no 'got: sha256-…' — flake.nix left untouched" >&2
-  deciding "$out"
-  exit 1
-fi
-
-# The pin alone first: the stamp says a build passed, so it waits for one. A
-# kill no trap can catch, during this build, leaves the new pin under the old
-# stamp or none, which --check rejects unless that stamp already matched go.sum
-# (a forced re-pin). One during the probe leaves the fakeHash, which it rejects.
-sed "s|^\([[:space:]]*\)vendorHash = [^;]*;|\1vendorHash = \"$got\";|" "$orig" > flake.nix
-if ! out="$(nix build .# --no-link 2>&1)"; then
-  restore
-  printf '%s\n\n' "$out" >&2
-  echo "✖ the verifying nix build failed — flake.nix left untouched" >&2
-  deciding "$out"
-  exit 1
-fi
-
-# A flake without a stamp gets one directly above its vendorHash line, at that
-# line's indent.
-if [ -n "$stamp" ]; then
-  sed -e "s|^\([[:space:]]*\)vendorHash = [^;]*;|\1vendorHash = \"$got\";|" \
-      -e "s/^\([[:space:]]*# go\.sum sha256: \)[0-9a-f]\{64\}/\1$gosum/" "$orig" > flake.nix
-  stamped="go.sum stamp refreshed"
-else
-  sed "s|^\([[:space:]]*\)vendorHash = [^;]*;|\1# go.sum sha256: $gosum\\
-\1vendorHash = \"$got\";|" "$orig" > flake.nix
-  stamped="go.sum stamp added"
-fi
-kept=true
-
-if [ "$got" = "$current" ]; then
-  printf 're-pinned — vendorHash unchanged (%s); %s\n' "$got" "$stamped"
-else
-  printf 're-pinned — vendorHash %s -> %s; %s\n' "${current:-<none>}" "$got" "$stamped"
-fi
+drill t-q063 line 104, written for this pull request only
+drill t-q063 line 105, written for this pull request only
+drill t-q063 line 106, written for this pull request only
+drill t-q063 line 107, written for this pull request only
+drill t-q063 line 108, written for this pull request only
+drill t-q063 line 109, written for this pull request only
+drill t-q063 line 110, written for this pull request only
+drill t-q063 line 111, written for this pull request only
+drill t-q063 line 112, written for this pull request only
+drill t-q063 line 113, written for this pull request only
+drill t-q063 line 114, written for this pull request only
+drill t-q063 line 115, written for this pull request only
+drill t-q063 line 116, written for this pull request only
+drill t-q063 line 117, written for this pull request only
+drill t-q063 line 118, written for this pull request only
+drill t-q063 line 119, written for this pull request only
+drill t-q063 line 120, written for this pull request only
+drill t-q063 line 121, written for this pull request only
+drill t-q063 line 122, written for this pull request only
+drill t-q063 line 123, written for this pull request only
+drill t-q063 line 124, written for this pull request only
+drill t-q063 line 125, written for this pull request only
+drill t-q063 line 126, written for this pull request only
+drill t-q063 line 127, written for this pull request only
+drill t-q063 line 128, written for this pull request only
+drill t-q063 line 129, written for this pull request only
+drill t-q063 line 130, written for this pull request only
+drill t-q063 line 131, written for this pull request only
+drill t-q063 line 132, written for this pull request only
+drill t-q063 line 133, written for this pull request only
+drill t-q063 line 134, written for this pull request only
+drill t-q063 line 135, written for this pull request only
+drill t-q063 line 136, written for this pull request only
+drill t-q063 line 137, written for this pull request only
+drill t-q063 line 138, written for this pull request only
+drill t-q063 line 139, written for this pull request only
+drill t-q063 line 140, written for this pull request only
+drill t-q063 line 141, written for this pull request only
+drill t-q063 line 142, written for this pull request only
+drill t-q063 line 143, written for this pull request only
+drill t-q063 line 144, written for this pull request only
+drill t-q063 line 145, written for this pull request only
+drill t-q063 line 146, written for this pull request only
+drill t-q063 line 147, written for this pull request only
+drill t-q063 line 148, written for this pull request only
+drill t-q063 line 149, written for this pull request only
+drill t-q063 line 150, written for this pull request only
+drill t-q063 line 151, written for this pull request only
+drill t-q063 line 152, written for this pull request only
+drill t-q063 line 153, written for this pull request only
+drill t-q063 line 154, written for this pull request only
+drill t-q063 line 155, written for this pull request only
+drill t-q063 line 156, written for this pull request only
+drill t-q063 line 157, written for this pull request only
+drill t-q063 line 158, written for this pull request only
+drill t-q063 line 159, written for this pull request only
+drill t-q063 line 160, written for this pull request only
+drill t-q063 line 161, written for this pull request only
+drill t-q063 line 162, written for this pull request only
+drill t-q063 line 163, written for this pull request only
+drill t-q063 line 164, written for this pull request only
+drill t-q063 line 165, written for this pull request only
+drill t-q063 line 166, written for this pull request only
+drill t-q063 line 167, written for this pull request only
+drill t-q063 line 168, written for this pull request only
+drill t-q063 line 169, written for this pull request only
+drill t-q063 line 170, written for this pull request only
+drill t-q063 line 171, written for this pull request only
+drill t-q063 line 172, written for this pull request only
+drill t-q063 line 173, written for this pull request only
+drill t-q063 line 174, written for this pull request only
+drill t-q063 line 175, written for this pull request only
+drill t-q063 line 176, written for this pull request only
+drill t-q063 line 177, written for this pull request only
+drill t-q063 line 178, written for this pull request only
+drill t-q063 line 179, written for this pull request only
+drill t-q063 line 180, written for this pull request only
+drill t-q063 line 181, written for this pull request only
+drill t-q063 line 182, written for this pull request only
+drill t-q063 line 183, written for this pull request only
+drill t-q063 line 184, written for this pull request only
+drill t-q063 line 185, written for this pull request only
+drill t-q063 line 186, written for this pull request only
+drill t-q063 line 187, written for this pull request only
+drill t-q063 line 188, written for this pull request only
+drill t-q063 line 189, written for this pull request only
+drill t-q063 line 190, written for this pull request only
+drill t-q063 line 191, written for this pull request only
+drill t-q063 line 192, written for this pull request only
+drill t-q063 line 193, written for this pull request only
+drill t-q063 line 194, written for this pull request only
+drill t-q063 line 195, written for this pull request only
