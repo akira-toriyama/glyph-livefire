@@ -18,7 +18,9 @@ jobs:
   sync:
     # Pin a CONCRETE furrow release tag: the workflow installs the furrow
     # release binary of the same version (skew-free); bump the pin per release.
-    uses: akira-toriyama/furrow/.github/workflows/sync-task-lane.yml@v11.0.0
+    uses: akira-toriyama/furrow/.github/workflows/sync-task-lane.yml@b4a70e5b3ba0540e5f4a518e9ef5f2a382da5d10 # wo/task-lane-log-no-body
+    with:
+      furrow-version: v11.0.0
     # Pass ONLY the tracker-write PAT — least privilege over `secrets: inherit`,
     # which would expose every caller-repo secret to the reusable workflow.
     secrets:
