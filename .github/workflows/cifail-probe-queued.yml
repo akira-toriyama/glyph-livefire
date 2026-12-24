@@ -1,0 +1,32 @@
+# A probe for cifail (akira-toriyama/projects task t-2315). It lives only on a
+# pull request that is never merged: the run keeps one failed job next to one job
+# that waits for a runner, until someone cancels it.
+name: cifail-probe-queued
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  red:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: before
+        run: echo "a step that passes"
+      - name: fail
+        run: |
+          echo "about to fail"
+          echo "::error file=probe.txt,line=1::the probe fails on purpose"
+          exit 1
+      - name: after
+        run: echo "never runs"
+
+  queued:
+    # No self-hosted runner is registered in this repository, so the job stays
+    # queued.
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - run: "true"
