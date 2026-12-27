@@ -1,0 +1,6 @@
+glyph t-6bmn, lag sample a of three (2026-12-27).
+
+This file lands by one squash merge. Right after the merge, a script asks GitHub
+which pull request the merge commit belongs to, over REST
+(commits/{sha}/pulls) and over GraphQL (Commit.associatedPullRequests), and
+records when each first names this pull request.
