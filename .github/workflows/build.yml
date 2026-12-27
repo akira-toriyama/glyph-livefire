@@ -1,14 +1,4 @@
-# Repo-specific, NOT fleet-managed: this repository is where two of the hub's
-# gates are fired with live ammunition.
-# - go-bite asks one question of every pull request that touches shipping
-#   source — do the tests it adds still pass against the source before it? —
-#   and fails the ones that prove nothing.
-# - go-ci's vendorHash stamp step fails a pull request whose go.sum moved
-#   without a flake.nix re-pin; the dependabot gomod pulls here are what
-#   fleet-repin re-pins.
-#
-# Both gates are released, so each rides the fleet's moving @v2 like every other
-# reusable — proving the same path the rest of the fleet takes rather than a branch.
+# Live fire of go-ci's `deadcode` input (akira-toriyama/.github#402). Never merged.
 name: build
 
 on:
@@ -17,17 +7,16 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: build-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  ci:
-    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@v2
+  gate-on:
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@cda1acb4faa0c2e8c33a200c22959e6da4bdf081
     with:
       go-version-file: go.mod
+      runners: '["ubuntu-latest"]'
+      deadcode: true
 
-  bite:
-    uses: akira-toriyama/.github/.github/workflows/go-bite.yml@v2
+  gate-off:
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@cda1acb4faa0c2e8c33a200c22959e6da4bdf081
     with:
       go-version-file: go.mod
+      runners: '["ubuntu-latest"]'

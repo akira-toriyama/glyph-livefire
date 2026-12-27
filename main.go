@@ -9,8 +9,11 @@ import (
 	"os"
 
 	"golang.org/x/term"
+
+	"github.com/akira-toriyama/glyph-livefire/greet"
 )
 
 func main() {
+	fmt.Println(greet.Greet("livefire"))
 	fmt.Println("glyph-livefire: stdout is a terminal:", term.IsTerminal(int(os.Stdout.Fd())))
 }
