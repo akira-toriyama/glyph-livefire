@@ -1,0 +1,5 @@
+# Live fire: greet exists for the go-bite drills, and main needs only Greet.
+greet/greet.go Shout     # a drill of go-bite calls it
+greet/greet.go Title     # only its own tests call it
+greet/greet.go Farewell  # a drill of go-bite calls it
+greet/greet.go Whisper   # only its own tests call it
