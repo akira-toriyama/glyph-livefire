@@ -19,8 +19,8 @@
           version = "0.0.0";
           src = ./.;
           # go.sum sha256: 336cd5b9814449abf5c1e7cb8a7397b0090f05b11248174538d4926b2f67612f
-          # vendor/modules.txt sha256: de4558a148cb0c9e0234c380a8030c0079186d7a9c273155df7d5f680cd0f62c
-          vendorHash = "sha256-xnRByzFgqxK0E1wbX5pcNlTSfCf2sjD2mPOaWjsXY5A=";
+          # vendor/modules.txt sha256: 85331ec4f92e15bc6e661002fbfda7eca5966479543e4fd8b180ecc00fb1e420
+          vendorHash = "sha256-TxIZdUBHXriQM57RDrq4mNR85CeiMr1fiYw2mOB8gqY=";
         };
       });
 }
