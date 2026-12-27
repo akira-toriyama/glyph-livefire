@@ -14,6 +14,6 @@ import (
 )
 
 func main() {
-	fmt.Println(greet.Greet("livefire"))
+	fmt.Println(greet.Title("livefire"))
 	fmt.Println("glyph-livefire: stdout is a terminal:", term.IsTerminal(int(os.Stdout.Fd())))
 }
