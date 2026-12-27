@@ -9,14 +9,14 @@ permissions:
 
 jobs:
   gate-on:
-    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@cda1acb4faa0c2e8c33a200c22959e6da4bdf081
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@dbdd9a08380afcd9a5a10cfb49a19d4516ebfd0a
     with:
       go-version-file: go.mod
       runners: '["ubuntu-latest"]'
       deadcode: true
 
   gate-off:
-    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@cda1acb4faa0c2e8c33a200c22959e6da4bdf081
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@dbdd9a08380afcd9a5a10cfb49a19d4516ebfd0a
     with:
       go-version-file: go.mod
       runners: '["ubuntu-latest"]'
