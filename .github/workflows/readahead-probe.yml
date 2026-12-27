@@ -1,0 +1,172 @@
+# Live fire of the release walk's read-ahead (glyph t-6bmn), on a pull request
+# that is not to be merged.
+#
+# glyph's walk asks GitHub which pull each commit of its range merged, and what
+# that pull lists. The candidate asks about a hundred commits in one GraphQL
+# request, where glyph's main sends one REST request per question. This probe
+# runs both over one range of this repository, under the workflow's own token,
+# and reads GitHub's rate limit before and after each walk.
+#
+#   granted    holds the read grants that release.yml's and
+#              version-preview.yml's callers pass. Red when the candidate
+#              prints anything the walk from main does not, when it warns that
+#              a batch failed, or when it spends no GraphQL point.
+#   ungranted  holds `contents: read` alone. It reports what the candidate
+#              does without `pull-requests: read` and asserts nothing.
+#
+# The rate limit is the repository's, so a walk that another run of this
+# repository overlaps reads high. The figures to keep are those of a re-run
+# made while nothing else is running here.
+name: readahead-probe
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/readahead-probe.yml
+
+permissions: {}
+
+concurrency:
+  group: readahead-probe
+  cancel-in-progress: false
+
+env:
+  CANDIDATE: wo/walk-api-calls
+  SINCE: v2.0.0
+
+jobs:
+  granted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # The range, whole, at the default branch: the pull request's own merge
+      # commit is no commit of the released branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+          path: range
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: akira-toriyama/glyph
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+          path: glyph-main
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: akira-toriyama/glyph
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: glyph-candidate
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: glyph-candidate/go.mod
+          # A populated module cache would be written by one ref and read by
+          # every later run in this cache scope (livefire.yml says the same).
+          cache: false
+
+      - name: Build both
+        run: |
+          (cd glyph-main && sh build.sh)
+          (cd glyph-candidate && sh build.sh)
+
+      - name: Walk the range both ways
+        run: |
+          mkdir out
+          snap() { gh api rate_limit --jq '"\(.resources.core.used) \(.resources.graphql.used)"'; }
+          walk() { # label binary args...
+            label=$1; bin=$2; shift 2
+            before=$(snap); code=0
+            (cd range && "$bin" "$@") >"out/$label.stdout" 2>"out/$label.stderr" || code=$?
+            after=$(snap)
+            echo "$label: exit=$code rest=$(( ${after% *} - ${before% *} )) graphql=$(( ${after#* } - ${before#* } )) (used before: $before, after: $after)"
+            echo "$code" >"out/$label.code"
+            echo "$(( ${after#* } - ${before#* } ))" >"out/$label.graphql"
+          }
+          main="$PWD/glyph-main/bin/glyph"
+          candidate="$PWD/glyph-candidate/bin/glyph"
+          walk main-bump "$main" bump "--since-tag=$SINCE" --json
+          walk candidate-bump "$candidate" bump "--since-tag=$SINCE" --json
+          walk main-notes "$main" notes "--since-tag=$SINCE"
+          walk candidate-notes "$candidate" notes "--since-tag=$SINCE"
+          echo "candidate-bump stdout sha256: $(sha256sum <out/candidate-bump.stdout | cut -d' ' -f1)"
+
+          failed=0
+          for what in bump notes; do
+            for part in code stdout stderr; do
+              if cmp -s "out/main-$what.$part" "out/candidate-$what.$part"; then
+                echo "✓ $what: the candidate's $part is main's ($(wc -c <"out/candidate-$what.$part" | tr -d ' ') bytes)"
+              else
+                echo "::error::$what: the candidate's $part differs from main's"
+                diff "out/main-$what.$part" "out/candidate-$what.$part" | head -40
+                failed=1
+              fi
+            done
+            if grep -q 'could not be asked about' "out/candidate-$what.stderr"; then
+              echo "::error::$what: a batch failed, so the candidate asked one request per question"
+              grep 'could not be asked about' "out/candidate-$what.stderr"
+              failed=1
+            fi
+            if [ "$(cat "out/candidate-$what.graphql")" -le 0 ]; then
+              echo "::error::$what: the candidate spent no GraphQL point — the read-ahead did not run"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
+  ungranted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+          path: range
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: akira-toriyama/glyph
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: glyph-candidate
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: glyph-candidate/go.mod
+          cache: false
+
+      - name: Build the candidate
+        run: cd glyph-candidate && sh build.sh
+
+      - name: Walk the range without pull-requests read
+        run: |
+          snap() { gh api rate_limit --jq '"\(.resources.core.used) \(.resources.graphql.used)"'; }
+          before=$(snap); code=0
+          (cd range && "$PWD/../glyph-candidate/bin/glyph" bump "--since-tag=$SINCE" --json) >stdout 2>stderr || code=$?
+          after=$(snap)
+          echo "candidate-bump: exit=$code rest=$(( ${after% *} - ${before% *} )) graphql=$(( ${after#* } - ${before#* } )) (used before: $before, after: $after)"
+          echo "stdout sha256: $(sha256sum <stdout | cut -d' ' -f1)"
+          if grep 'could not be asked about' stderr; then
+            echo "a batch failed without pull-requests: read, and the walk asked one request per question"
+          else
+            echo "no batch failed without pull-requests: read"
+          fi
+          tail -5 stderr
