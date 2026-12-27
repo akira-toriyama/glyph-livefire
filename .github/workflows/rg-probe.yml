@@ -1,0 +1,46 @@
+name: rg-probe
+
+# t-05e1 (akira-toriyama/.github): what a pull_request `edited` event carries
+# when the base branch of the pull request changes. Lives on a livefire branch
+# only; never merged to main.
+on:
+  pull_request:
+    types: [edited]
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Dump the event
+        env:
+          ACTION: ${{ github.event.action }}
+          CHANGES: ${{ toJSON(github.event.changes) }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          ACTOR: ${{ github.actor }}
+          SENDER: ${{ github.event.sender.login }}
+          WAS_REF: ${{ github.event.changes.base.ref.from }}
+          WAS_SHA: ${{ github.event.changes.base.sha.from }}
+        run: |
+          echo "action=$ACTION actor=$ACTOR sender=$SENDER"
+          echo "base=$BASE_REF@$BASE_SHA head=$HEAD_SHA sha=$GITHUB_SHA ref=$GITHUB_REF"
+          echo "changes=$CHANGES"
+          echo "was=$WAS_REF@$WAS_SHA"
+          git branch -r
+          for c in "origin/$BASE_REF" "$BASE_SHA" "origin/$WAS_REF" "$WAS_SHA"; do
+            if git rev-parse -q --verify "$c^{commit}" >/dev/null; then
+              echo "in checkout: $c = $(git rev-parse "$c"), merge base with the head: $(git merge-base "$c" "$HEAD_SHA")"
+            else
+              echo "NOT in checkout: $c"
+            fi
+          done

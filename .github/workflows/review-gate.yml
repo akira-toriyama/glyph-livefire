@@ -14,7 +14,7 @@ on:
     # labeled and unlabeled are not in the default types. Putting the label
     # on is what starts the run that passes, and taking it off starts a run
     # that fails again.
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, labeled, unlabeled, edited]
 
 # A reusable can only downgrade the caller's token, never raise it, so what
 # the gate writes is granted here. pull-requests: write is the gate's comment
