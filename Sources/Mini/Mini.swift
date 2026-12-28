@@ -1,1 +1,1 @@
-public func greet(_ name: String) -> String { name + 1 }
+public func greet(_ name: String) -> String { "hi " + name }
