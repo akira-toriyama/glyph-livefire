@@ -30,4 +30,4 @@ permissions:
 
 jobs:
   review-gate:
-    uses: akira-toriyama/.github/.github/workflows/review-gate.yml@v2
+    uses: akira-toriyama/.github/.github/workflows/review-gate.yml@b29f98c21dabfc6f914b548b132b657b52c51210
