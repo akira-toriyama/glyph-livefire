@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   ci:
-    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@v2
+    uses: akira-toriyama/.github/.github/workflows/go-ci.yml@a0a3923c725a5aa28fd8b513326a37ca52f25e23
     with:
       go-version-file: go.mod
 
