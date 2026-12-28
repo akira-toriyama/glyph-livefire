@@ -6,10 +6,7 @@
 // here.
 package greet
 
-import (
-	"os"
-	"strings"
-)
+import "strings"
 
 // Greet addresses someone by name, ignoring whatever whitespace the caller
 // happened to pass.
@@ -37,16 +34,4 @@ func Farewell(name string) string {
 // release-worthy change to classify.
 func Whisper(name string) string {
 	return strings.ToLower(Greet(name))
-}
-
-// Forget deletes a saved greeting and drops the error: a violation of errcheck,
-// which golangci-lint enables by default.
-func Forget(path string) {
-	os.Remove(path)
-}
-
-// Echo converts a string to a string: a violation of unconvert, which runs only
-// because go-ci passes it in --enable.
-func Echo(name string) string {
-	return string(Greet(name))
 }
