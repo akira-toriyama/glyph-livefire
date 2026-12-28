@@ -1,0 +1,7 @@
+name: swift-bite fire
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  bite:
+    uses: akira-toriyama/.github/.github/workflows/swift-bite.yml@56e0c9970e2527181d0e1fcba011da5e5788a27b
