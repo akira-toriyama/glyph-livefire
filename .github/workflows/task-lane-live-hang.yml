@@ -1,0 +1,16 @@
+name: task-lane-live-hang
+on:
+  pull_request:
+    types: [opened, edited]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  sync:
+    uses: akira-toriyama/furrow/.github/workflows/sync-task-lane.yml@wo/sync-task-lane-lost-report-live
+    with:
+      tracker-ref: wo/sync-task-lane-lost-report-live-hang
+      furrow-version: v12.0.0
+      live-case: hang
+    secrets:
+      PROJECTS_WRITE_PAT: ${{ secrets.PROJECTS_WRITE_PAT }}
