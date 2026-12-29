@@ -78,6 +78,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          NEXT: ${{ needs.release.outputs.next }}
         run: |
           set -euo pipefail
           export DRAFT_RE='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
@@ -96,6 +97,19 @@ jobs:
           fi
           got_target=$(jq -r '.[0].target_commitish' managed.json)
           if [ "$got_target" != "$GITHUB_SHA" ]; then
+            # GitHub refuses a run its draft when main has moved on to a commit
+            # that changed a workflow file. A glyph newer than v8.1.2 then ends
+            # green with `next` empty (glyph docs/DESIGN.md §4), and the newer
+            # commit's run writes the draft. Both conditions are needed: a set
+            # `next` means this run did write a draft, and at main's tip no
+            # newer run comes to correct the target.
+            if [ -z "$NEXT" ]; then
+              tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+              if [ "$tip" != "$GITHUB_SHA" ]; then
+                echo "superseded: this run wrote no draft, and main has moved on from $GITHUB_SHA to $tip, whose own run writes it"
+                exit 0
+              fi
+            fi
             echo "::error::target_commitish is $got_target, but this run's commit is $GITHUB_SHA"
             exit 1
           fi
